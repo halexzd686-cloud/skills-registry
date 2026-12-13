@@ -2,6 +2,7 @@
 
 **Version**: 1.0.0
 **Author**: SoloFlow
+**License**: MIT
 **Tags**: coding, review, quality
 
 ## Description
@@ -10,7 +11,23 @@
 
 ## Usage
 
+This skill is tool-agnostic and works with any agent that supports prompt-based skills.
+
+### Codex / Antigravity / Pi
+
+Copy or symlink the skill into your agent skills directory:
+
 ```bash
-sf registry install code-reviewer
-sf skill run code-reviewer <your-task>
+mkdir -p ~/.agents/skills
+ln -s "$(pwd)/skills/code-reviewer" ~/.agents/skills/code-reviewer
+```
+
+Then invoke `code-reviewer` and provide the diff or code change you want reviewed.
+
+### SoloFlow
+
+Run the skill via SoloFlow playbooks:
+
+```bash
+sf playbook run skills/code-reviewer --task "<your-code-review-task>"
 ```

@@ -1,83 +1,170 @@
-version: 1
-updated: '2026-08-09'
+version: 2
+updated: '2026-12-13'
 skills:
-- name: content-writer
-  version: 1.0.0
-  description: 撰写高质量公众号/博客深度长文，去 AI 味，有真实感
-  author: SoloFlow
-  tags:
-  - writing
-  - content
-  - blog
-  source: ''
-- name: market-researcher
-  version: 1.0.0
-  description: 深度市场调研与竞争分析，输出结构化研究报告
-  author: SoloFlow
-  tags:
-  - research
-  - market
-  - analysis
-  source: ''
-- name: twitter-thread-writer
-  version: 1.2.0
-  description: 生成高互动率的 Twitter/X 长线程，自动分段和添加钩子
-  author: community
-  tags:
-  - writing
-  - social-media
-  - twitter
-  source: https://github.com/soloflow-community/twitter-thread-writer
-- name: weekly-report-generator
-  version: 0.9.0
-  description: 从 Git log 和项目看板自动生成结构化的周报
-  author: community
-  tags:
-  - productivity
-  - report
-  - automation
-  source: https://github.com/soloflow-community/weekly-report-generator
-- name: resume-optimizer
-  version: 1.0.0
-  description: 深度优化简历，针对 JD 做精准匹配和表达提升
-  author: community
-  tags:
-  - career
-  - writing
-  - optimization
-  source: https://github.com/soloflow-community/resume-optimizer
-- name: api-doc-writer
-  version: 0.8.0
-  description: 从代码注释生成专业的 REST API 文档，支持 OpenAPI 格式
-  author: community
-  tags:
-  - coding
-  - documentation
-  - api
-  source: https://github.com/soloflow-community/api-doc-writer
-- name: course-outline-designer
-  version: 1.1.0
-  description: 将知识领域转化为结构化的在线课程大纲和教学计划
-  author: community
-  tags:
-  - education
-  - design
-  - content
-  source: https://github.com/soloflow-community/course-outline-designer
-- name: hello-world
-  version: 0.1.0
-  description: 一篇workbuddy的小白手把手使用提纲
-  author: salute
-  tags:
-  - writing
-  - content
-  source: ''
-- name: code-reviewer
-  version: 1.0.0
-  description: 按专业标准审查代码变更，关注正确性、安全性、可维护性和性能
-  author: SoloFlow
-  tags:
-  - coding
-  - review
-  - quality
-  source: ''
+  - name: content-writer
+    version: 1.0.0
+    description: 撰写高质量公众号/博客深度长文，去 AI 味，有真实感
+    author: SoloFlow
+    license: MIT
+    tags: [writing, content, blog]
+    kind: external
+    status: planned
+    targets: [codex, antigravity, pi, soloflow]
+    runtime: prompt-only
+    inputs:
+      - name: topic
+        required: true
+        description: 写作主题或大纲
+    outputs:
+      - name: article
+        description: 生成的深度长文
+  - name: market-researcher
+    version: 1.0.0
+    description: 深度市场调研与竞争分析，输出结构化研究报告
+    author: SoloFlow
+    license: MIT
+    tags: [research, market, analysis]
+    kind: external
+    status: planned
+    targets: [codex, antigravity, pi, soloflow]
+    runtime: prompt-only
+    inputs:
+      - name: topic
+        required: true
+        description: 调研主题或目标市场
+    outputs:
+      - name: report
+        description: 结构化研究报告
+  - name: twitter-thread-writer
+    version: 1.2.0
+    description: 生成高互动率的 Twitter/X 长线程，自动分段和添加钩子
+    author: community
+    license: MIT
+    tags: [writing, social-media, twitter]
+    kind: external
+    status: external
+    source: https://github.com/soloflow-community/twitter-thread-writer
+    targets: [codex, antigravity, pi, soloflow]
+    runtime: prompt-only
+    inputs:
+      - name: topic
+        required: true
+        description: 线程主题或核心观点
+    outputs:
+      - name: thread
+        description: 生成的 Twitter/X 线程
+  - name: weekly-report-generator
+    version: 0.9.0
+    description: 从 Git log 和项目看板自动生成结构化的周报
+    author: community
+    license: MIT
+    tags: [productivity, report, automation]
+    kind: external
+    status: external
+    source: https://github.com/soloflow-community/weekly-report-generator
+    targets: [codex, antigravity, pi, soloflow]
+    runtime: prompt-only
+    inputs:
+      - name: git_log
+        required: true
+        description: Git log 或项目进展数据
+    outputs:
+      - name: weekly_report
+        description: 结构化周报
+  - name: resume-optimizer
+    version: 1.0.0
+    description: 深度优化简历，针对 JD 做精准匹配和表达提升
+    author: community
+    license: MIT
+    tags: [career, writing, optimization]
+    kind: external
+    status: external
+    source: https://github.com/soloflow-community/resume-optimizer
+    targets: [codex, antigravity, pi, soloflow]
+    runtime: prompt-only
+    inputs:
+      - name: resume
+        required: true
+        description: 原始简历内容
+      - name: job_description
+        required: false
+        description: 目标职位 JD
+    outputs:
+      - name: optimized_resume
+        description: 优化后的简历
+  - name: api-doc-writer
+    version: 0.8.0
+    description: 从代码注释生成专业的 REST API 文档，支持 OpenAPI 格式
+    author: community
+    license: MIT
+    tags: [coding, documentation, api]
+    kind: external
+    status: external
+    source: https://github.com/soloflow-community/api-doc-writer
+    targets: [codex, antigravity, pi, soloflow]
+    runtime: prompt-only
+    inputs:
+      - name: code
+        required: true
+        description: 带注释的源代码
+    outputs:
+      - name: api_docs
+        description: REST API 文档（可选 OpenAPI 格式）
+  - name: course-outline-designer
+    version: 1.1.0
+    description: 将知识领域转化为结构化的在线课程大纲和教学计划
+    author: community
+    license: MIT
+    tags: [education, design, content]
+    kind: external
+    status: external
+    source: https://github.com/soloflow-community/course-outline-designer
+    targets: [codex, antigravity, pi, soloflow]
+    runtime: prompt-only
+    inputs:
+      - name: domain
+        required: true
+        description: 知识领域或课程主题
+    outputs:
+      - name: course_outline
+        description: 结构化课程大纲与教学计划
+  - name: hello-world
+    version: 0.1.0
+    description: 一篇workbuddy的小白手把手使用提纲
+    author: salute
+    license: MIT
+    tags: [writing, content]
+    kind: local
+    status: verified
+    targets: [codex, antigravity, pi, soloflow]
+    runtime: prompt-only
+    inputs:
+      - name: topic
+        required: true
+        description: 文章主题
+    outputs:
+      - name: article
+        description: 生成的教学文章
+    path: skills/hello-world
+    entrypoint: SKILL.md
+    checksum: eca49d31aadd16bb2f5fc2fdb541355dcae7e5dbab1e031a9cc176dc68160c31
+  - name: code-reviewer
+    version: 1.0.0
+    description: 按专业标准审查代码变更，关注正确性、安全性、可维护性和性能
+    author: SoloFlow
+    license: MIT
+    tags: [coding, review, quality]
+    kind: local
+    status: verified
+    targets: [codex, antigravity, pi, soloflow]
+    runtime: prompt-only
+    inputs:
+      - name: diff
+        required: true
+        description: 待审查的代码变更或 diff
+    outputs:
+      - name: review_report
+        description: 代码审查报告
+    path: skills/code-reviewer
+    entrypoint: SKILL.md
+    checksum: 1678e9bd31ef81919109041f6c4b883287f40d1374f88d17bb11b247b941f484
